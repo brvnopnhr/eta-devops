@@ -1,0 +1,52 @@
+stages:
+  - build
+  - test
+  - deploy
+
+image: node:16
+
+cache:
+  paths:
+    - node_modules/
+
+build-app:
+  stage: build
+  script:
+    - echo "Compilando nosso projeto..."
+    - npm install
+    - npm run build
+    - echo "Projeto compilado!"
+  artifacts:
+    paths:
+      - dist/
+
+unit-test:
+  stage: test
+  script:
+    - echo "Executando testes..."
+    - npm run test
+    - echo "Testes executados."
+
+deploy-to-staging:
+  stage: deploy
+  dependencies:
+    - build-app
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      when: always
+    - when: manual
+  script:
+    - echo "Deploy para staging..."
+    - npm run deploy
+    - echo "Deploy realizado."
+
+deploy-to-production:
+  stage: deploy
+  dependencies:
+    - build-app
+  rules:
+    - when: manual
+  script:
+    - echo "Deploy para staging..."
+    - npm run deploy:production
+    - echo "Deploy realizado."

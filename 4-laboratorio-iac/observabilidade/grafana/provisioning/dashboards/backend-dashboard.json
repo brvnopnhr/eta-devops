@@ -1,0 +1,25 @@
+{
+  "id": null,
+  "uid": null,
+  "title": "Observability Lab - Backend",
+  "timezone": "browser",
+  "schemaVersion": 30,
+  "version": 1,
+  "refresh": "10s",
+  "panels": [
+    {
+      "type": "graph",
+      "title": "Requisições ao backend",
+      "targets": [
+        {
+          "expr": "backend_requests_total",
+          "interval": "",
+          "legendFormat": "requests",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {"x": 0, "y": 0, "w": 24, "h": 9},
+      "id": 1
+    }
+  ]
+ }
